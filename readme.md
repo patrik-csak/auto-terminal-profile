@@ -7,7 +7,7 @@ Automatically switch [Terminal](https://en.wikipedia.org/wiki/Terminal_%28macOS%
 ## Usage
 
 - [Homebrew](#homebrew) · **recommended**
-- [npm](#npm)
+- [From source](#from-source)
 
 ### Homebrew
 
@@ -44,6 +44,8 @@ The easiest way to use auto-terminal-profile is to install the [`auto-terminal-p
 
 	The process will run as a macOS launchd agent, and will start automatically on login
 
+	The first time it switches profiles while Terminal is open, macOS will ask you to allow auto-terminal-profile to control Terminal. If you deny it, you can allow it later in System Settings → Privacy & Security → Automation
+
 	<details>
 	<summary><small>Disable automatic switching</small></summary>
 
@@ -52,39 +54,38 @@ The easiest way to use auto-terminal-profile is to install the [`auto-terminal-p
 	```
 	</details>
 
-### npm
+### From source
 
-You can use the [`auto-terminal-profile` npm package](https://npmx.dev/package/auto-terminal-profile) directly, but it doesn’t have built-in background service management
+Requires Swift 6.2 or later, which comes with [Xcode](https://developer.apple.com/xcode/) 26 and its Command Line Tools
 
-1. Install
+1. Build
 
 	```shell
-	npm install --global auto-terminal-profile
+	swift build --configuration release
 	```
+
+	The executable is `.build/release/auto-terminal-profile`
 
 1. Set your preferred dark and light mode profiles:
 
 	```shell
-	auto-terminal-profile config set
+	.build/release/auto-terminal-profile config set
 	```
-
-	<details>
-	<summary><small>Or set profiles individually</small></summary>
-
-	```shell
-	auto-terminal-profile config set dark 'Clear Dark'
-	auto-terminal-profile config set light 'Clear Light'
-	```
-	</details>
 
 1. Enable automatic switching
 
 	```shell
-	auto-terminal-profile watch
+	.build/release/auto-terminal-profile watch
 	```
 
 	The process will continue until you stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd>
 
-## Related
+## Development
 
-- [patrik-csak/mac-terminal](https://github.com/patrik-csak/mac-terminal) · Node.js library to control the macOS Terminal app, used by this app
+```shell
+swift build                                                          # Build
+swift test                                                           # Test
+swift format --in-place --recursive Package.swift Sources Tests      # Format
+swift format lint --strict --recursive Package.swift Sources Tests   # Lint
+swift build -Xswiftc -warnings-as-errors                             # Check for warnings
+```

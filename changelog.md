@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- **BREAKING**: Rewrote in Swift, so macOS no longer asks for permission again after every Node.js update. Only Homebrew and building from source are supported; the npm package is discontinued
+- Moved the configuration file to `~/Library/Application Support/auto-terminal-profile/config.json`. The configuration from earlier versions is read automatically
+- No longer requires permission to control System Events
+
 ## [8.3.0](https://github.com/patrik-csak/auto-terminal-profile/compare/v8.2.2...v8.3.0) – 2026-10-19
 
 ### Added

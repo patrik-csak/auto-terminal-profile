@@ -6,12 +6,11 @@ Automatically switch [Terminal](https://en.wikipedia.org/wiki/Terminal_%28macOS%
 
 ## Usage
 
-- [Homebrew](#homebrew) · **recommended**
-- [npm](#npm)
+Requires a Mac with Apple silicon running macOS 15 Sequoia or later
 
 ### Homebrew
 
-The easiest way to use auto-terminal-profile is to install the [`auto-terminal-profile` Homebrew formula](https://github.com/patrik-csak/homebrew-tap/blob/main/Formula/auto-terminal-profile.rb) and run it as a [Homebrew](https://brew.sh) [service](https://docs.brew.sh/Manpage#services-subcommand):
+Install the [`auto-terminal-profile` formula](https://github.com/patrik-csak/homebrew-tap/blob/main/Formula/auto-terminal-profile.rb) and run it as a [Homebrew service](https://docs.brew.sh/Manpage#services-subcommand)
 
 1. Install
 
@@ -28,11 +27,12 @@ The easiest way to use auto-terminal-profile is to install the [`auto-terminal-p
 	```
 
 	<details>
-	<summary><small>Or set profiles individually</small></summary>
+	<summary><small>Or set one or both profiles without prompts</small></summary>
 
 	```shell
-	auto-terminal-profile config set dark 'Clear Dark'
-	auto-terminal-profile config set light 'Clear Light'
+	auto-terminal-profile config set --dark 'Clear Dark'
+	auto-terminal-profile config set --light 'Clear Light'
+	auto-terminal-profile config set --dark 'Clear Dark' --light 'Clear Light'
 	```
 	</details>
 
@@ -44,6 +44,8 @@ The easiest way to use auto-terminal-profile is to install the [`auto-terminal-p
 
 	The process will run as a macOS launchd agent, and will start automatically on login
 
+	The first time it switches profiles while Terminal is open, macOS will ask you to allow auto-terminal-profile to control Terminal. If you deny it, you can allow it later in System Settings → Privacy & Security → Automation
+
 	<details>
 	<summary><small>Disable automatic switching</small></summary>
 
@@ -52,39 +54,21 @@ The easiest way to use auto-terminal-profile is to install the [`auto-terminal-p
 	```
 	</details>
 
-### npm
+## Development
 
-You can use the [`auto-terminal-profile` npm package](https://npmx.dev/package/auto-terminal-profile) directly, but it doesn’t have built-in background service management
+```shell
+swift build                                                          # Build
+swift test                                                           # Test
+swift format --in-place --recursive Package.swift Sources Tests      # Format
+swift format lint --strict --recursive Package.swift Sources Tests   # Lint
+swift build -Xswiftc -warnings-as-errors                             # Check for warnings
+```
 
-1. Install
+### Releasing
 
-	```shell
-	npm install --global auto-terminal-profile
-	```
+Once CI passes, tag the tested commit and push the tag
 
-1. Set your preferred dark and light mode profiles:
-
-	```shell
-	auto-terminal-profile config set
-	```
-
-	<details>
-	<summary><small>Or set profiles individually</small></summary>
-
-	```shell
-	auto-terminal-profile config set dark 'Clear Dark'
-	auto-terminal-profile config set light 'Clear Light'
-	```
-	</details>
-
-1. Enable automatic switching
-
-	```shell
-	auto-terminal-profile watch
-	```
-
-	The process will continue until you stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd>
-
-## Related
-
-- [patrik-csak/mac-terminal](https://github.com/patrik-csak/mac-terminal) · Node.js library to control the macOS Terminal app, used by this app
+```shell
+git tag v9.0.0
+git push origin v9.0.0
+```

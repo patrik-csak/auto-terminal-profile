@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased](https://github.com/patrik-csak/auto-terminal-profile/compare/v8.3.1...HEAD)
+
+auto-terminal-profile has been rewritten in Swift to improve performance and decrease permission prompts
+
+### Added
+
+- Shell completions
+
+### Changed
+
+- **BREAKING** Requires a Mac with Apple silicon running macOS 15 Sequoia or later
+
+- **BREAKING** `config set` now uses `--dark` and `--light` options instead of positional arguments:
+
+  ```diff
+  - config set dark <profile>
+  + config set --dark <profile>
+  ```
+
+- Configuration has moved:
+
+  ```diff
+  - ~/Library/Preferences/auto-terminal-profile-nodejs/config.json
+  + ~/Library/Application Support/auto-terminal-profile/config.json
+  ```
+
+### Removed
+
+- **BREAKING** auto-terminal-profile is no longer distributed on npm. If you installed auto-terminal-profile with Homebrew, you are unaffected. If you installed with npm, run `npm uninstall --global auto-terminal-profile`, then [install with Homebrew](readme.md#homebrew).
+
+### Fixed
+
+- auto-terminal-profile now updates Terminal's startup profile, which should fix failed profile switches in certain circumstances
+
 ## [8.3.0](https://github.com/patrik-csak/auto-terminal-profile/compare/v8.2.2...v8.3.0) – 2026-10-19
 
 ### Added
